@@ -1,0 +1,766 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MitoEcon manuscript draft</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#17313b;background:#f3f7f7;margin:0}main{max-width:900px;margin:auto;padding:24px}section{background:white;border:1px solid #cbd8dc;border-radius:12px;padding:22px;margin:20px 0}h1,h2{line-height:1.2}h2{font-size:1.3rem}label{display:block;margin:10px 0}input{display:block;width: min(100%,280px);padding:8px;border:1px solid #83999f;border-radius:5px;font:inherit;box-sizing:border-box}button{padding:8px 12px;margin:4px;border:1px solid #56747c;border-radius:6px;background:#edf5f5;color:#17313b;font:inherit;cursor:pointer}output{display:block;background:#edf5f5;padding:12px;white-space:pre-line;font-weight:600;margin-top:14px}small{display:block;color:#48616b}a{color:#14666b}nav a{display:inline-block;margin-right:14px}code{white-space:normal}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid #cbd8dc}
+:root{--teal:#087f83;--blue:#426b9b}body{background:#f5f8fa;color:#172e3c}main{max-width:1040px;padding:32px 24px}h1{font-size:42px;letter-spacing:-2px;margin-bottom:4px}nav{position:sticky;top:0;background:#f5f8faf5;padding:14px 0;z-index:2;border-bottom:1px solid #dce5ea}nav a{font-size:14px;font-weight:600;text-decoration:none;padding:5px 0}section{padding:28px;border-color:#dbe5e9;box-shadow:0 4px 18px #18374408;scroll-margin-top:85px}h2{font-size:24px;margin:0 0 12px}.formula{background:#eef6f7;border-left:3px solid var(--teal);padding:18px;margin:18px 0;font:20px/1.8 Georgia,serif;overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}.fields label{font-size:14px;font-weight:600;margin:0}input[type=number]{width:100%;max-width:none;border-color:#c4d2da;margin-top:6px;border-radius:8px;padding:10px}input[type=range]{width:100%;accent-color:var(--teal);padding:0;margin:9px 0}.controls{margin:16px 0}button{background:white;border-color:#b7cbd1;border-radius:8px;color:#08696d;font-weight:600}button:hover{background:#e7f4f4}output{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;padding:0;margin:20px 0;white-space:normal}.metric{background:#f6f9fb;border:1px solid #e0e8ec;border-radius:10px;padding:15px;overflow-wrap:anywhere}.metric span{display:block;font-size:12px;color:#526b78;font-weight:500}.metric strong{display:block;font-size:25px;line-height:1.3;margin-top:5px;color:#087f83}.chart{border-top:1px solid #e0e8ec;padding-top:16px;margin-top:12px}.chart svg{width:100%;height:auto;max-height:300px}.chart h3{font-size:15px;margin:0 0 10px}.note{font-size:13px;color:#526b78;margin-top:12px}.barrow{display:grid;grid-template-columns:110px 1fr 95px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.track{background:#edf2f5;height:24px;border-radius:5px;position:relative}.bar{height:100%;position:absolute;border-radius:4px}.group{grid-column:1/-1;font-weight:700;color:#426b9b;border-bottom:1px solid #e0e8ec;padding:10px 0 4px}@media(max-width:600px){main{padding:14px}section{padding:17px}.fields,output{grid-template-columns:1fr}h1{font-size:34px}.barrow{grid-template-columns:80px 1fr 65px}nav{position:static}}
+</style><main><h1>A Bioeconomic Framework for Mitochondrial Quality Control</h1><h1 id="abstract">Abstract</h1>
+<p>Mitochondria are essential organelles responsible for cellular energy
+production, metabolic regulation, calcium homeostasis, and apoptotic
+signaling. Their function is constantly affected by oxidative stress,
+metabolic imbalances, DNA damage, and protein misfolding. To maintain
+cellular homeostasis, cells employ multiple mitochondrial
+quality-control mechanisms, including protein repair and degradation,
+mitochondrial fusion and fission, mitochondrial biogenesis, and
+selective removal through mitophagy. However, understanding how these
+processes collectively determine whether a damaged mitochondrion is
+maintained, repaired, or eliminated remains an important challenge.</p>
+<p>This review examines mitochondrial quality control through a proposed
+bioeconomic framework inspired by financial return-on-investment
+analysis. The model integrates mitochondrial membrane potential measured
+using tetramethylrhodamine methyl ester (TMRM), respiratory function
+assessed using Seahorse extracellular flux analysis, and mitochondrial
+protein turnover measurements to estimate mitochondrial functional value
+and maintenance requirements. Although this framework has not been
+experimentally validated, it may help identify conditions under which
+mitochondrial repair or removal could be more beneficial to the
+cell.</p>
+<h1 id="introduction">1. Introduction</h1>
+<h2 id="mitochondrial-function-and-cellular-homeostasis">1.1
+Mitochondrial function and cellular homeostasis</h2>
+<p>Mitochondria are essential organelles that produce adenosine
+triphosphate (ATP) through oxidative phosphorylation. In addition to
+energy production, mitochondria play important roles in cellular
+metabolism, calcium homeostasis, reactive oxygen species (ROS)
+production, and programmed cell death. Maintaining a healthy
+mitochondrial population is therefore essential for normal cellular
+function and survival (Nunnari &amp; Suomalainen, 2012).</p>
+<p>Mitochondrial function is constantly challenged by oxidative stress,
+metabolic imbalances, DNA damage, and protein misfolding. These factors
+can damage mitochondrial components, reduce energy production, and
+disrupt cellular homeostasis. To prevent the accumulation of
+dysfunctional mitochondria, cells employ several quality-control
+mechanisms that help maintain, repair, or remove damaged mitochondrial
+components (Pickles et al., 2018).</p>
+<p>Although these mechanisms have been extensively studied,
+understanding how different aspects of mitochondrial function and
+maintenance contribute to quality-control responses remains an important
+challenge. An important question is whether the functional benefits
+provided by mitochondria, together with the resources required to
+maintain them, can help explain mitochondrial repair and removal.</p>
+<h2 id="mitochondrial-quality-control-mechanisms">1.2 Mitochondrial
+quality-control mechanisms</h2>
+<p>Mitochondrial quality control operates at different levels, ranging
+from the repair of individual proteins to the removal of entire
+organelles. These mechanisms work together to maintain mitochondrial
+function and prevent the accumulation of cellular damage.</p>
+<p>At the protein level, molecular chaperones such as HSP70 and HSP60
+help maintain proper protein folding, while mitochondrial proteases such
+as LONP1 and CLPP remove damaged or misfolded proteins. The continuous
+synthesis, degradation, and replacement of proteins is known as protein
+turnover. This process allows damaged mitochondrial components to be
+replaced without removing the entire organelle. However, protein
+synthesis, folding, import, and degradation require cellular energy and
+resources (Chan et al., 2015; Pickles et al., 2018).</p>
+<p>Mitochondrial fusion and fission also contribute to quality control.
+Fusion, regulated by MFN1, MFN2, and OPA1, allows mitochondria to
+exchange components and may help partially damaged mitochondria maintain
+their function. Fission, primarily regulated by DRP1, divides
+mitochondria into smaller units and can help separate damaged regions
+from healthier parts of the mitochondrial network (Youle &amp; van der
+Bliek, 2012; Twig &amp; Shirihai, 2011).</p>
+<p>When mitochondrial damage cannot be adequately managed through local
+maintenance mechanisms, damaged mitochondrial material may be removed
+through mitophagy. Mitophagy is a selective form of autophagy in which
+mitochondrial material is delivered to lysosomes for degradation. One of
+the well-characterized mechanisms of mitophagy involves the PINK1–Parkin
+pathway. Under certain conditions of mitochondrial damage, PINK1
+accumulates on the outer mitochondrial membrane and activates Parkin,
+which promotes the ubiquitination of mitochondrial proteins and
+recruitment of the autophagy machinery (Narendra et al., 2010).</p>
+<p>Mitochondrial biogenesis helps maintain or restore mitochondrial
+capacity by producing new mitochondrial components. Together, protein
+turnover, fusion, fission, biogenesis, and mitophagy contribute to the
+maintenance of a functional mitochondrial population.</p>
+<p>Although these processes are beneficial, they also require cellular
+resources. Repairing damaged mitochondria requires energy, while
+removing mitochondria may temporarily reduce the energy-producing
+capacity of the cell. Therefore, both repair and removal involve
+potential biological benefits and energetic costs.</p>
+<h2
+id="applying-financial-principles-to-mitochondrial-quality-control">1.3
+Applying financial principles to mitochondrial quality control</h2>
+<p>A similar problem to mitochondrial quality control exists in
+financial systems. When an asset becomes less productive, a company must
+determine whether to continue using it, invest resources to restore its
+performance, or remove and replace it. This decision depends on the
+expected benefits, maintenance costs, and potential for recovery.</p>
+<p>A comparable framework can be proposed for mitochondria. Maintaining
+a functional mitochondrion provides energetic benefits to the cell,
+while repairing damaged mitochondrial components requires energy and
+resources. Removing dysfunctional mitochondria may prevent further
+cellular damage, but their removal and replacement also involve
+energetic costs.</p>
+<p>In our proposed bioeconomic framework, mitochondrial membrane
+potential provides information about mitochondrial condition, ATP
+production represents the energetic return, and protein turnover
+provides information about maintenance activity and potential energetic
+expenditure.</p>
+<p>The financial concept of return on investment (ROI) provides a
+mathematical approach for comparing the expected benefit of
+mitochondrial recovery with the resources required to achieve it. For
+example, repairing a damaged mitochondrion may be energetically
+favorable if the additional ATP produced after recovery exceeds the
+energy required for repair. However, the energetic benefit may be
+limited if recovery requires extensive protein replacement or produces
+only a small improvement in mitochondrial function.</p>
+<p>This analogy does not suggest that cells perform financial
+calculations. Instead, it provides a mathematical framework for
+investigating the relationship between mitochondrial function,
+maintenance expenditure, and quality-control responses.</p>
+<h2 id="research-gap-hypothesis-and-objectives">1.4 Research gap,
+hypothesis, and objectives</h2>
+<p>Previous studies have extensively investigated mitochondrial membrane
+potential, ATP production, protein turnover, and mitophagy. However,
+these measurements do not directly establish whether the energetic
+benefits of mitochondrial recovery exceed the resources required for
+maintenance and repair.</p>
+<p>The novelty of our proposed framework is the integration of
+mitochondrial functional measurements and maintenance expenditure
+through financial cost-benefit analysis. Rather than relying on a single
+indicator of mitochondrial dysfunction, this approach considers both the
+energetic output of mitochondria and the resources required to maintain
+or restore their function.</p>
+<p>We hypothesize that, under a given biological condition,
+mitochondrial quality-control responses are more likely to favor
+strategies that provide the greatest expected net functional value to
+the cell. By integrating mitochondrial membrane potential, ATP
+production, and maintenance expenditure into a common mathematical
+framework, we aim to compare the expected benefits and costs of
+mitochondrial maintenance, repair, and removal. We further propose that
+return-on-investment analysis can provide a quantitative measure of the
+energetic advantage associated with mitochondrial repair.</p>
+<h1 id="methods">2. Methods</h1>
+<h2 id="cost-benefit-analysis">2.1 Cost-Benefit Analysis</h2>
+<p>To combine the concepts of mitochondrial function in a financial
+context, we propose using a cost-benefit analysis that focuses on the
+cell as a major company and the mitochondrion representing critical
+assets. With this, we are able to utilize both mitochondrial quality
+control and bioenergetics to predict if the company will allocate
+available resources to repair its assets to continue generating revenue
+for the company, or if it will remove the assets, freeing up resources
+to be used in other areas.</p>
+<p>To do this, one equation that can be used is to identify the net
+mitochondrial value, determining its future expected ATP production
+value and weighing it with the cost it will take to repair back to
+normal function. Looking at the mitochondrion’s actual return on
+investment (ROI) will determine whether it is worth keeping or removing.
+Traditional ROI looks at the asset’s net return divided by the
+investment cost, multiplied by 100; we propose three equations to
+determine mitochondrial value.</p>
+<p>The hypothesis would then be that the quality-control response with
+the greatest expected net value is more likely to be favored under a
+given biological condition.</p>
+<p><span
+class="math display"><em>V</em><sub><em>o</em><em>p</em><em>t</em><em>i</em><em>m</em><em>a</em><em>l</em></sub> = max (<em>V</em><sub><em>k</em><em>e</em><em>e</em><em>p</em></sub>, <em>V</em><sub><em>r</em><em>e</em><em>p</em><em>a</em><em>i</em><em>r</em></sub>, <em>V</em><sub><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em></sub>)</span></p>
+<p>The actual ROI of an attempted repair could then be expressed as:</p>
+<p><span
+class="math display">$$ROI_{repair}=100\frac{B_{incremental}-C_{repair}}{C_{repair}}$$</span></p>
+<p>All three equations are crucial to determine ROI as not all
+mitochondrial damage is equal, posing a question to mitochondria to
+determine how severe the damage actually is. To quantify how the
+mitochondria makes these decisions in reinvesting or removal, we can
+collect data focusing on three methods: cellular respiratory ATP
+production, mitochondria membrane potential, and protein turnover.</p>
+<div id="roiMount"></div>
+<h2 id="seahorse">2.2 Seahorse</h2>
+<p>As a biological model, a seahorse extracellular flux (XF) analyzer
+can be used to measure mitochondrial activity in real time (Yoo et al.,
+2024). The benefit of using a seahorse analyzer is that, depending on
+the kit used, it can provide different readings to identify
+mitochondrial functions, including whole-mitochondria stress and the
+respiration rate of complexes, measured as both dependent and
+independent rates. For the model that we are proposing, we can use the
+seahorse assay to quantify both protons and O2 levels in the media,
+which is produced from the oxidative phosphorylation of ATP.</p>
+<p>Important measurements include:</p>
+<p>Basal respiration: Current mitochondrial respiratory activity.</p>
+<p>ATP-linked respiration: Respiration associated with ATP
+production.</p>
+<p>Maximal respiration: Maximum respiratory capacity under the assay
+conditions.</p>
+<p>Spare respiratory capacity: Additional respiratory capacity available
+to respond to increased energy demand.</p>
+<p>Proton leak: Respiration associated with proton movement that does
+not contribute to ATP synthesis.</p>
+<p>In our financial framework, ATP-linked respiration represents an
+indicator of functional return, while spare respiratory capacity can be
+compared to financial reserves.</p>
+<p>However, Seahorse analysis generally measures respiratory function
+across a population of cells rather than individual mitochondria.</p>
+<div id="respirationMount"></div>
+<h2 id="mitochondria-membrane-potential">2.3 Mitochondria Membrane
+Potential</h2>
+<p>A key part of the financial model includes looking at the
+mitochondrial membrane potential (ΔΨm), an electrical gradient across
+the inner mitochondrial membrane (IMM) that is a crucial driving force
+in the production of adenosine triphosphate (ATP), a main energy source
+of cells to be able to function properly. This is done through the
+pumping of protons across the IMM through the electron transport chain
+(ETC) complexes 1, 3, and 4 (Selim &amp; Wojtovich, 2025). Through these
+complexes, metabolites are oxidized and transfer electrons through
+oxidation-reduction reactions, converting them into molecular oxygen
+while pumping protons from the matrix into the intermembrane. Beyond the
+importance of ATP synthesis, the mitochondrial membrane potential is
+important to maintain properly as cellular homeostasis is directly
+correlated with additional functions of the mitochondria, including
+mitochondrial quality control, retrograde signaling, and ROS generation,
+and any severe defects in the process can result in a negative impact.
+(Zorova et al., 2018). To effectively look at the state of the
+mitochondria, a fluorescent marker known as Tetramethylrhodamine methyl
+ester (TMRM) can be used. TMRM works as a fluorescent cation,
+accumulating in the mitochondria until the electrical gradient of the
+IMM depolarizes. As depolarization occurs, researchers are then able to
+track the health of the mitochondria in real time, by looking to see how
+the TMRM leaks out of the mitochondria (Desai et al., 2024).</p>
+<p>Regarding our cost-benefit analysis model, ATP and mitochondrial
+membrane potential provide an excellent comparison to many high-profile
+concepts in the field. As the mitochondria is just one part of the cell,
+this can be equated to the cell being a company or investment firm
+managing its crucial assets to keep the company stable. As revenue keeps
+the company in business, it is important for the company to maintain a
+steady and consistent supply of cash to maintain stability, which can be
+represented by the cellular homeostasis that the mitochondria (our
+crucial assets) are responsible for through its production of ATP. To
+maintain cellular homeostasis, the membrane potential is closely
+monitored, which can resemble a company’s available capital or reserves,
+ensuring the company remains stable.</p>
+<div id="potentialMount"></div>
+<h2 id="protein-turnover">2.4 Protein Turnover</h2>
+<p>Due to the mitochondria’s role in ATP production, they are expected
+to gradually degrade over time, especially due to the by-product of
+reactive oxygen species (ROS) during ATP synthesis. As a result, this
+degradation can lead to negative effects, including reduced ATP
+production efficiency and misfolded protein pileups, which can cause
+further damage to both the mitochondria and other parts of the cell.
+When mitochondrial membrane potential becomes unstable, mitochondrial
+quality control kicks in to determine whether dysfunctional components
+can be repaired or undergo mitophagy (Pickles et al, 2020.). If the
+dysfunction is determined to be minimal enough to be repaired, damaged
+mitochondrial proteins will be degraded by mitochondrial proteases,
+while newly synthesized nuclear-encoded mitochondrial proteins are
+imported to replace what was damaged through the expression of PGC-1a.
+If the dysfunction is too severe to be effectively replaced, the
+mitochondria will instead undergo mitophagy, or whole mitochondrial
+elimination. There is no single defined pathway for mitophagy, as
+different molecular pathways can be initiated depending on the state of
+the mitochondria; however, all pathways result in the degradation of
+damaged mitochondria, recycling components for new protein synthesis.
+Although these two mitochondrial quality control checks result in vastly
+different outcomes, both are crucial to maintain proper mitochondrial
+turnover within a cell.</p>
+<p>Protein turnover can be measured using pulse-chase labeling,
+stable-isotope labeling, and mass spectrometry-based proteomic analysis.
+These methods provide information about protein half-lives and
+replacement rates (Chan et al., 2015).</p>
+<p>In the financial model we propose, protein turnover plays a crucial
+role in maintaining a company’s assets. As a company functions, its
+assets will naturally depreciate over time, which is resembled by
+oxidative damage that the mitochondria experiences during ATP
+production. From here, it is up to the company’s discretion to assess
+its assets and decide whether to fix underperforming assets or part ways
+with them in pursuit of new ventures, each with its own pros and cons.
+By determining that the cost and effort of restoring the asset are worth
+investing in, a company can utilize strategies that reinvest in the
+assets to improve the revenue output, including strategies like
+upgrading technology used, streamlining workflow, and realigning with
+the current market to improve branding and demand, which is similar to
+the mitochondria’s efforts to fix damaged proteins.</p>
+<p>In the instance that the company decides the assets are too risky to
+keep, several options are available, similar to how mitophagy has
+several different pathways in handling severely damaged mitochondria.
+The company can liquidate the asset, freeing up profits invested into it
+and allowing them to be invested in other parts of the business, or sell
+it to another buyer that might be better equipped to manage it
+effectively. Whatever the outcome, it results in that asset being
+removed from the company, which is identical to the mitophagy that the
+mitochondria experiences to ensure healthy activity continues in the
+cell. Just like in the mitochondria, both reinvestment and the repair of
+assets in a company is vital to properly manage, as going excessively in
+one direction can harm the company in the long run, leaving it open to
+more damage.</p>
+<div id="turnoverMount"></div>
+<h1 id="results">3. Results</h1>
+<h2 id="ѱm-costbenefit-of-mitochondrial-fusion">3.1 ∆Ѱm Cost/Benefit of
+Mitochondrial Fusion</h2>
+<p>Disruptions of the ∆Ѱm can have severe effects on mitochondrial
+homeostasis and thus on overall cellular stability1. Because the
+mitochondria act as the energy producing unit for the cell, appropriate
+responses must be initiated to maintain survivability when this
+organelle becomes damaged. Two quality control responses that the
+mitochondria can induce include mitochondrial fusion or mitophagy2. When
+the mitochondria initiate a survival cascade, the organelles will join
+to form a hyperfused mitochondrion with a larger surface area that
+increases the calcium threshold needed to activate mitochondrial
+permeability transition pores (MPTP), which can result in the
+destruction of the cell3. However, when mitochondria are damaged beyond
+repair, mitophagy can be activated to selectively degrade these
+dysfunctional organelles using autophagic mechanisms3. Regarding our
+financial model, this presents an interesting scenario within the cost
+and benefit of salvaging or eliminating damaged mitochondria.
+Mitochondria represents a substantial asset through its production of
+ATP for a multitude of cellular activities, but depending on the level
+of ∆Ѱm instability, it can present a risk to the cell at large if it
+becomes depolarized for extended periods of time1. In the mitochondrial
+membrane, TMRM is often utilized to stain the mitochondrial membrane
+potential to measure the level of depolarization taking place5. A
+baseline range for ∆Ѱm was determined in rat cortical neurons to be
+maintained around -140mV, though under normal metabolic activities this
+can fluctuate between -110mV to -160mV4. When these ranges are exceeded,
+the mitochondria can generate higher levels of ROS that require energy
+expenditure in the form of repair, yet this metabolic production can be
+detrimental to several cellular systems2. This process can be understood
+in a similar manner to how cost and benefit analysis are often conducted
+in routine financial systems. When assets become diminished in value,
+options must be evaluated to either invest capital or remove the
+liability all together. The cell will determine whether to input more
+ATP to restore dysfunctional mitochondria or rather to cut its losses
+and reinvest in the generation of new ones through biogenesis3. Thus,
+the ∆Ѱm can act as a valuable indicator of routes the cell can undergo
+to maintain survival. If the mitochondria are damaged and thus
+experience perturbations of its ∆Ѱm, it can initiate repair or
+mitochondrial survival through a fused state2. However, if the ∆Ѱm
+exceeds the threshold too greatly or for significant amounts of time,
+the necessary response would be to activate mitophagy1.</p>
+<h2
+id="protein-turnover-rate-costbenefit-of-mitochondrial-retrograde-response">3.2
+Protein Turnover Rate Cost/Benefit of Mitochondrial Retrograde
+Response</h2>
+<p>Because mitochondria carry a distinct genome (mtDNA) that transcribes
+respiratory proteins needed to accomplish redox reactions, the turnover
+rates can act as strong indicators of mitochondrial health3,6. To remain
+operational, the mitochondria must employ enzymes such as proteases to
+break down damaged proteins that are often generated from reactive
+oxidative species (ROS) found in this organelle6. If mitochondrial
+proteins are continuing to be synthesized but failing to be degraded,
+accumulation can signal to the nucleus and trigger a damage response.
+This can lead to the generation of beneficial chaperones for the
+misfolded proteins; however, it has also been suggested that this
+protein aggregation can also trigger mitophagy8. Similar to that of the
+∆Ѱm, this also indicates that the cell must weigh positive and negative
+possibilities with initiating repair. As previously discussed, this can
+be incorporated into our financial model to account for protein turnover
+rates and consequent proteotoxic accumulation factors into how the cell
+will respond to varying degrees of mitochondrial damage. In this case,
+the resources and ATP required to signal for repair and protein
+production must be more productive than activating mitophagy. This helps
+to establish how the mitochondrial protein turnover can influence the
+potential responses needed to maintain cellular survival. If the rate of
+turnover is significantly lower, the mitochondria will likely be marked
+for degradation via mitophagy since the benefit can no longer overcome
+the amount of energy required to repair the organelle or prevent cell
+death. However, if the rate is not substantially out of range, there
+could exist potential to repair the mitochondria while still maintaining
+an overall gain to the system. This function is practically similar to
+the cost benefit analysis of many economic systems that must balance the
+amount of equity input into an asset to obtain a productive outcome.</p>
+<p>Results → Humza</p>
+<p>Another parameter that must be considered when determining the
+functional value of a mitochondrion is its ability to produce ATP
+through oxidative phosphorylation. While mitochondrial membrane
+potential provides insight into the bioenergetic state of the
+mitochondria, it does not necessarily quantify how productive the
+mitochondria are in supplying the cell with ATP. To better understand
+this relationship, Seahorse extracellular flux analysis can be utilized
+to measure the oxygen consumption rate (OCR) of cells and distinguish
+between different components of mitochondrial respiration. Through the
+sequential introduction of oligomycin, FCCP, rotenone, and antimycin A,
+several parameters of mitochondrial function can be determined,
+including basal respiration, ATP-linked respiration, maximal
+respiration, proton leak, and spare respiratory capacity (Brand &amp;
+Nicholls, 2011; Yoo et al., 2024).</p>
+<p>Of particular interest to our financial model is ATP-linked
+respiration, which can be determined by calculating the difference in
+oxygen consumption before and after the introduction of oligomycin, an
+inhibitor of ATP synthase. This allows us to estimate the proportion of
+mitochondrial respiration that is contributing to ATP synthesis rather
+than other processes, such as proton leak. Regarding our financial
+model, ATP-linked respiration can be understood as an indicator of the
+revenue generated by the mitochondria for the cell. However, much like a
+company, the amount of revenue being generated does not necessarily
+indicate how efficiently its assets are operating. Mitochondria may
+continue to consume oxygen while producing less ATP due to an increase
+in proton leak or dysfunction within the oxidative phosphorylation
+machinery. In this instance, the mitochondria may be consuming valuable
+cellular resources without providing a proportional benefit to the
+cell.</p>
+<p>Furthermore, maximal respiration and spare respiratory capacity
+provide additional context when determining the future value of the
+mitochondria. Spare respiratory capacity represents the difference
+between maximal and basal mitochondrial respiration and provides insight
+into the ability of mitochondria to respond to an increase in cellular
+energy demand. From a financial perspective, this can be compared to the
+reserve capacity of a company that allows it to continue operating under
+periods of increased demand or financial stress. Two mitochondrial
+populations may exhibit similar rates of ATP-linked respiration under
+normal conditions, yet differ significantly in their ability to respond
+to stress. Thus, although both populations may currently provide similar
+benefits to the cell, their expected future returns and associated risks
+may be substantially different.</p>
+<p>When these parameters are considered alongside mitochondrial membrane
+potential and protein turnover, we can begin to distinguish between
+different states of mitochondrial dysfunction. For instance, a reduction
+in ATP-linked respiration accompanied by a temporary decrease in
+membrane potential and an increase in protein turnover may suggest that
+the mitochondria are undergoing repair. If ATP-linked respiration and
+membrane potential subsequently recover, this would suggest that the
+resources allocated towards mitochondrial repair were beneficial to the
+cell. Conversely, a sustained decrease in ATP-linked respiration and
+membrane potential, despite continued investment in mitochondrial
+maintenance, may suggest that the cost of maintaining the mitochondria
+is beginning to outweigh their functional benefit. Under these
+circumstances, mitophagy and subsequent mitochondrial biogenesis may
+provide a greater long-term benefit to the cell.</p>
+<p>Therefore, Seahorse analysis provides a means of estimating the
+functional return of mitochondria, while measurements of membrane
+potential and protein turnover provide additional insight into their
+stability and maintenance requirements. Although these parameters do not
+independently determine whether a mitochondrion will undergo repair or
+mitophagy, their integration into our financial model may allow us to
+better predict which quality control response would be most beneficial
+to the cell.</p>
+<div id="actionsMount"></div>
+<h1 id="discussion">4. Discussion</h1>
+<p>Mitochondrial quality control is essential to maintaining cellular
+homeostasis, yet understanding what determines the fate of a
+dysfunctional mitochondrion remains a complex biological question. As
+previously discussed, the cell possesses several mechanisms to maintain
+mitochondrial function, including protein turnover, fusion, fission,
+biogenesis, and mitophagy. However, each of these processes requires an
+allocation of cellular resources and provides different potential
+benefits to the cell. This begs the question of whether there exists a
+relationship between the functional value of a mitochondrion, the
+resources required to maintain it, and the quality control response that
+it ultimately undergoes. Through the integration of mitochondrial
+biology and financial principles, we propose that mitochondrial quality
+control can be understood through a cost-benefit analysis in which the
+expected future benefits of maintaining a mitochondrion are weighed
+against the costs and risks associated with doing so.</p>
+<p>One of the most important considerations in our proposed model is
+that no single biological parameter is likely sufficient to predict the
+fate of a mitochondrion. While mitochondrial membrane potential is
+essential to ATP production and several other mitochondrial functions, a
+decrease in membrane potential does not necessarily indicate that a
+mitochondrion will undergo mitophagy. Rather, the magnitude, duration,
+and reversibility of mitochondrial depolarization may be more indicative
+of the quality control response that follows. Similarly, a decrease in
+ATP production does not necessarily indicate that a mitochondrion is no
+longer beneficial to the cell, as the mitochondria may still contribute
+to other cellular processes or possess the capacity to recover their
+function. This is further supported by the existence of multiple
+mitochondrial quality control pathways that respond to different forms
+of mitochondrial damage, including the accumulation of misfolded
+proteins even in mitochondria that remain polarized (Jin &amp; Youle,
+2013). Therefore, the integration of mitochondrial membrane potential,
+ATP-linked respiration, and protein turnover may provide a more
+comprehensive understanding of mitochondrial function than any of these
+parameters alone.</p>
+<p>Furthermore, it is important to distinguish between the current
+functional value of a mitochondrion and its expected future functional
+value. From a financial perspective, an asset that is currently
+underperforming is not necessarily an asset that should be removed. If
+the resources required to restore the asset are relatively low compared
+to the expected future returns, it may be more beneficial for the
+company to reinvest in the asset. This same concept can be applied to
+mitochondrial quality control. A mitochondrion experiencing a temporary
+reduction in ATP production may still be worth maintaining if the
+degradation and replacement of damaged proteins can restore its function
+without requiring excessive cellular resources. However, if
+mitochondrial dysfunction persists despite continued investment in
+protein turnover, the expected return on further investment may
+decrease. In this instance, the removal of the dysfunctional
+mitochondrion through mitophagy may be more beneficial to the cell than
+its continued maintenance.</p>
+<p>These processes suggest that mitochondria cannot always be treated as
+independent financial assets. Their functional value may also depend on
+their interactions with the surrounding mitochondrial network.</p>
+<p>An additional consideration is the amount of ATP and other cellular
+resources required to carry out mitochondrial repair itself. Protein
+synthesis, protein import, protein folding, and the degradation of
+damaged proteins are all processes that require cellular resources.
+Therefore, an increase in mitochondrial ATP production following repair
+does not necessarily indicate a positive return on investment unless the
+resources required to achieve this recovery are also considered. For
+example, two mitochondria may recover to similar levels of ATP
+production following damage, yet one may require substantially more
+resources to achieve this recovery. Although both mitochondria
+ultimately exhibit similar levels of function, their respective returns
+on investment would be different. Thus, protein turnover rates may
+provide insight into the maintenance requirements of mitochondria, while
+changes in ATP production and membrane potential following turnover may
+provide insight into the effectiveness of said investment. Quantifying
+the actual energetic costs associated with these processes would be
+necessary to further develop our model.</p>
+<p>Mitochondrial fusion and fission introduce another level of
+complexity to our proposed financial model. Unlike many assets within a
+company, mitochondria do not necessarily function independently of one
+another. Through mitochondrial fusion, partially dysfunctional
+mitochondria may share their contents with healthier mitochondria,
+potentially allowing them to recover function without requiring the
+complete replacement of damaged components. Conversely, mitochondrial
+fission allows for the segregation of damaged mitochondrial components,
+which may subsequently undergo selective degradation (Youle &amp; van
+der Bliek, 2012). From a financial perspective, these processes can be
+understood as the redistribution of resources and the separation of
+underperforming assets from productive ones. Therefore, the functional
+value of an individual mitochondrion may also be dependent on the
+functional state of the surrounding mitochondrial network. This suggests
+that our proposed model may need to consider mitochondrial quality
+control at both the individual mitochondrial level and the cellular
+level.</p>
+<p>It is also important to consider that the functional value of
+mitochondria extends beyond ATP production. Mitochondria contribute to
+amino acid synthesis, cellular metabolism, calcium homeostasis, and
+several other processes that are essential to cellular survival (Nunnari
+&amp; Suomalainen, 2012). Depending on the metabolic demands of the
+cell, certain mitochondrial populations may contribute more towards
+biosynthetic processes than ATP production. Consequently, a
+mitochondrion that produces relatively low amounts of ATP may still
+provide substantial benefits to the cell through other metabolic
+functions. From a financial perspective, this can be compared to a
+company possessing multiple sources of revenue rather than relying on
+one source alone. Although our current model primarily focuses on ATP
+production as an indicator of mitochondrial functional return, the
+incorporation of additional mitochondrial functions may allow for a more
+accurate representation of their overall value to the cell.</p>
+<p>Furthermore, the activation of mitophagy should not necessarily be
+viewed as a loss to the cell. Although the removal of a mitochondrion
+may temporarily reduce the cell’s capacity to produce ATP, it may also
+prevent further cellular damage, reduce future maintenance requirements,
+and allow for the recycling of mitochondrial components. However, the
+process of mitophagy itself requires cellular resources, and the removal
+of mitochondria may require additional investment in mitochondrial
+biogenesis to maintain sufficient mitochondrial mass and function. The
+regulation of mitochondrial biogenesis through factors such as PGC-1α
+may therefore provide additional insight into the cell’s investment in
+mitochondrial recovery and replacement. In this sense, the removal of a
+dysfunctional mitochondrion may be understood as a short-term
+expenditure that provides a greater long-term benefit to the cell. Both
+the costs associated with mitochondrial removal and replacement and the
+potential benefits of preventing further damage must therefore be
+accounted for when comparing mitophagy to mitochondrial repair.</p>
+<p>An important implication of our proposed model is the possibility
+that there exist ranges of mitochondrial function in which certain
+quality control responses become more favorable than others. Under
+normal physiological conditions, the maintenance of mitochondria through
+basal protein turnover may provide the greatest benefit to the cell. As
+mitochondrial function begins to decline, additional investment in
+protein turnover, fusion, and other mechanisms of mitochondrial recovery
+may become more favorable. However, as mitochondrial damage becomes more
+severe or persists for longer periods of time, the expected benefit of
+repair may decrease while the costs and risks associated with
+maintaining the mitochondria increase. At some point, the expected net
+benefit of mitophagy may exceed that of continued mitochondrial repair.
+Although these transitions have yet to be quantitatively established,
+identifying such relationships could allow for the development of a
+predictive model of mitochondrial quality control.</p>
+<p>There are, however, several limitations to our proposed model. For
+one, mitochondrial membrane potential, ATP production, and protein
+turnover can vary substantially between different cell types and
+metabolic conditions. A level of mitochondrial dysfunction that is
+tolerable in one cell type may have severe consequences in another,
+depending on its reliance on oxidative phosphorylation and its ability
+to compensate through alternative metabolic pathways. Furthermore,
+Seahorse extracellular flux analysis generally measures mitochondrial
+respiration across a population of cells rather than at the level of
+individual mitochondria. Consequently, a population of healthy
+mitochondria may compensate for a smaller population of dysfunctional
+mitochondria, potentially masking the relationship between mitochondrial
+dysfunction and individual mitochondrial fate. Protein turnover and
+PGC-1α expression also provide indirect measures of cellular investment
+and cannot independently quantify the energetic costs of mitochondrial
+repair or establish that repair has occurred.</p>
+<p>To further develop and experimentally validate our proposed model,
+future studies could expose cells to varying degrees of mitochondrial
+stress and monitor their recovery over time. Through the use of TMRM
+imaging, Seahorse extracellular flux analysis, and measurements of
+mitochondrial protein turnover, changes in mitochondrial function and
+maintenance requirements could be quantified. Additionally, measurements
+of mitochondrial fusion and fission, PGC-1α expression, mitochondrial
+mass, and mitophagy flux could provide insight into the quality control
+responses that occur under these conditions. By comparing the initial
+functional state of mitochondria to their subsequent quality control
+responses and recovery, it may be possible to determine whether certain
+combinations of biological parameters are associated with mitochondrial
+repair or mitophagy. These relationships could then be incorporated into
+our financial model to estimate the expected return on investment
+associated with different mitochondrial quality control responses.</p>
+<p>Ultimately, the purpose of our proposed financial model is not to
+suggest that mitochondria or cells consciously perform economic
+calculations. Rather, it is to investigate whether mathematical
+principles commonly utilized in economics can provide a means of
+understanding and predicting complex biological processes. By
+considering both the functional benefits and resource requirements of
+mitochondria, we may be able to develop a more comprehensive
+understanding of how mitochondrial quality control contributes to
+cellular homeostasis. Although further experimental validation is
+required, the integration of mitochondrial bioenergetics, protein
+turnover, mitochondrial dynamics, and financial return-on-investment
+analysis may provide a novel framework for understanding the conditions
+under which mitochondrial maintenance, repair, or removal becomes more
+beneficial to the cell.</p>
+<p>The hypothesis would then be that the quality-control response with
+the greatest expected net value is more likely to be favored under a
+given biological condition.</p>
+<h1 id="references">References</h1>
+<div id="refs" role="list">
+
+</div>
+<p>Brand, M. D., &amp; Nicholls, D. G. (2011). Assessing mitochondrial
+dysfunction in cells. Biochemical Journal, 435(2), 297–312.
+https://doi.org/10.1042/BJ20110162</p>
+<p>Chan, X. C., Black, C. M., Lin, A. J., Ping, P., &amp; Lau, E.
+(2015). Mitochondrial protein turnover: Methods to measure turnover
+rates on a large scale. Journal of Molecular and Cellular Cardiology,
+78, 54–61. https://doi.org/10.1016/j.yjmcc.2014.10.012</p>
+<p>Narendra, D. P., Jin, S. M., Tanaka, A., Suen, D. F., Gautier, C. A.,
+Shen, J., Cookson, M. R., &amp; Youle, R. J. (2010). PINK1 is
+selectively stabilized on impaired mitochondria to activate Parkin. PLoS
+Biology, 8(1), e1000298.
+https://doi.org/10.1371/journal.pbio.1000298</p>
+<p>Nunnari, J., &amp; Suomalainen, A. (2012). Mitochondria: In sickness
+and in health. Cell, 148(6), 1145–1159.
+https://doi.org/10.1016/j.cell.2012.02.035</p>
+<p>Perry, S. W., Norman, J. P., Barbieri, J., Brown, E. B., &amp;
+Gelbard, H. A. (2011). Mitochondrial membrane potential probes and the
+proton gradient: A practical usage guide. BioTechniques, 50(2), 98–115.
+https://doi.org/10.2144/000113610</p>
+<p>Pickles, S., Vigié, P., &amp; Youle, R. J. (2018). Mitophagy and
+quality control mechanisms in mitochondrial maintenance. Current
+Biology, 28(4), R170–R185. https://doi.org/10.1016/j.cub.2018.01.004</p>
+<p>Vincow, E. S., Merrihew, G., Thomas, R. E., Shulman, N. J., Beyer, R.
+P., MacCoss, M. J., &amp; Pallanck, L. J. (2013). The PINK1–Parkin
+pathway promotes both mitophagy and selective respiratory chain turnover
+in vivo. Proceedings of the National Academy of Sciences, 110(16),
+6400–6405. https://doi.org/10.1073/pnas.1221132110</p>
+<p>Youle, R. J., &amp; van der Bliek, A. M. (2012). Mitochondrial
+fission, fusion, and stress. Science, 337(6098), 1062–1065.
+https://doi.org/10.1126/science.1219855</p>
+<p>Zorova, L. D., Popkov, V. A., Plotnikov, E. Y., Silachev, D. N.,
+Pevzner, I. B., Jankauskas, S. S., Babenko, V. A., Zorov, S. D.,
+Balakireva, A. V., Juhaszova, M., Sollott, S. J., &amp; Zorov, D. B.
+(2018). Mitochondrial membrane potential. Analytical Biochemistry, 552,
+50–59. https://doi.org/10.1016/j.ab.2017.07.009</p>
+<p>Dorian’s References</p>
+<p>Ahmed Selim N, Wojtovich AP. Mitochondrial membrane potential and
+compartmentalized signaling: Calcium, ROS, and beyond. Redox Biol. 2025
+Oct;86:103859. doi: 10.1016/j.redox.2025.103859. Epub 2025 Sep 4. PMID:
+40930031; PMCID: PMC12454667.</p>
+<p>Desai S, Grefte S, van de Westerlo E, Lauwen S, Paters A, Prehn JHM,
+Gan Z, Keijer J, Adjobo-Hermans MJW, Koopman WJH. Performance of TMRM
+and Mitotrackers in mitochondrial morphofunctional analysis of primary
+human skin fibroblasts. Biochim Biophys Acta Bioenerg. 2024 Apr
+1;1865(2):149027. doi: 10.1016/j.bbabio.2023.149027. Epub 2023 Dec 17.
+PMID: 38109971.</p>
+<p>Mihaylova V, Kovacheva E, Gevezova M, Sarafian V, Kazakova M.
+Mitochondria as an Integrative Hub of Cellular Homeostasis and Stress
+Response. Int J Mol Sci. 2026 Apr 27;27(9):3871. doi:
+10.3390/ijms27093871. PMID: 42123457; PMCID: PMC13164386.</p>
+<p>Pickles S, Vigié P, Youle RJ. Mitophagy and Quality Control
+Mechanisms in Mitochondrial Maintenance. Curr Biol. 2018 Feb
+19;28(4):R170-R185. doi: 10.1016/j.cub.2018.01.004. PMID: 29462587;
+PMCID: PMC7255410.</p>
+<p>Yoo I, Ahn I, Lee J, Lee N. Extracellular flux assay (Seahorse
+assay): Diverse applications in metabolic research across biological
+disciplines. Mol Cells. 2024 Aug;47(8):100095. doi:
+10.1016/j.mocell.2024.100095. Epub 2024 Jul 18. PMID: 39032561; PMCID:
+PMC11374971.</p>
+<p>Zorova LD, Popkov VA, Plotnikov EY, Silachev DN, Pevzner IB,
+Jankauskas SS, Babenko VA, Zorov SD, Balakireva AV, Juhaszova M, Sollott
+SJ, Zorov DB. Mitochondrial membrane potential. Anal Biochem. 2018 Jul
+1;552:50-59. doi: 10.1016/j.ab.2017.07.009. Epub 2017 Jul 12. PMID:
+28711444; PMCID: PMC5792320.</p>
+<p>References (C.C)</p>
+<ol type="1">
+<li><pre><code> Zorova, L. D., Popkov, V. A., Plotnikov, E. Y., Silachev, D. N., Pevzner, I. B., Jankauskas, S. S., Babenko, V. A., Zorov, S. D., Balakireva, A. V., Juhaszova, M., Sollott, S. J., &amp; Zorov, D. B. (2018). Mitochondrial membrane potential. Analytical biochemistry, 552, 50–59. https://doi.org/10.1016/j.ab.2017.07.009</code></pre></li>
+<li><pre><code> Twig, G., &amp; Shirihai, O. S. (2011). The interplay between mitochondrial dynamics and mitophagy. Antioxidants &amp; redox signaling, 14(10), 1939–1951. https://doi.org/10.1089/ars.2010.3779</code></pre></li>
+<li><pre><code> Gottlieb, R. A., Piplani, H., Sin, J., Sawaged, S., Hamid, S. M., Taylor, D. J., &amp; de Freitas Germano, J. (2021). At the heart of mitochondrial quality control: many roads to the top. Cellular and molecular life sciences : CMLS, 78(8), 3791–3801. https://doi.org/10.1007/s00018-021-03772-3</code></pre></li>
+<li><pre><code> Gerencser, A. A., Chinopoulos, C., Birket, M. J., Jastroch, M., Vitelli, C., Nicholls, D. G., &amp; Brand, M. D. (2012). Quantitative measurement of mitochondrial membrane potential in cultured cells: calcium-induced de- and hyperpolarization of neuronal mitochondria. The Journal of physiology, 590(12), 2845–2871. https://doi.org/10.1113/jphysiol.2012.228387</code></pre></li>
+<li><pre><code> Desai, S., Grefte, S., van de Westerlo, E., Lauwen, S., Paters, A., Prehn, J. H. M., Gan, Z., Keijer, J., Adjobo-Hermans, M. J. W., &amp; Koopman, W. J. H. (2024). Performance of TMRM and Mitotrackers in mitochondrial morphofunctional analysis of primary human skin fibroblasts. Biochimica et biophysica acta. Bioenergetics, 1865(2), 149027. https://doi.org/10.1016/j.bbabio.2023.149027</code></pre></li>
+<li><pre><code> Chan, X. C., Black, C. M., Lin, A. J., Ping, P., &amp; Lau, E. (2015). Mitochondrial protein turnover: methods to measure turnover rates on a large scale. Journal of molecular and cellular cardiology, 78, 54–61. https://doi.org/10.1016/j.yjmcc.2014.10.012</code></pre></li>
+<li><pre><code> Vincow, E. S., Merrihew, G., Thomas, R. E., Shulman, N. J., Beyer, R. P., MacCoss, M. J., &amp; Pallanck, L. J. (2013). The PINK1-Parkin pathway promotes both mitophagy and selective respiratory chain turnover in vivo. Proceedings of the National Academy of Sciences of the United States of America, 110(16), 6400–6405. https://doi.org/10.1073/pnas.1221132110</code></pre></li>
+<li><pre><code> Jin, S. M., &amp; Youle, R. J. (2013). The accumulation of misfolded proteins in the mitochondrial matrix is sensed by PINK1 to induce PARK2/Parkin-mediated mitophagy of polarized mitochondria. Autophagy, 9(11), 1750–1757. https://doi.org/10.4161/auto.26122</code></pre></li>
+</ol>
+<p>Humza’s References:</p>
+<p>Brand, Martin D., and David G. Nicholls. “Assessing Mitochondrial
+Dysfunction in Cells.” Biochemical Journal, vol. 435, no. 2, 2011,
+pp. 297–312. https://doi.org/10.1042/BJ20110162.</p>
+<p>Chan, X. C., et al. “Mitochondrial Protein Turnover: Methods to
+Measure Turnover Rates on a Large Scale.” Journal of Molecular and
+Cellular Cardiology, vol. 78, 2015, pp. 54–61.
+https://doi.org/10.1016/j.yjmcc.2014.10.012.</p>
+<p>Jin, Seok Min, and Richard J. Youle. “The Accumulation of Misfolded
+Proteins in the Mitochondrial Matrix Is Sensed by PINK1 to Induce
+PARK2/Parkin-Mediated Mitophagy of Polarized Mitochondria.” Autophagy,
+vol. 9, no. 11, 2013, pp. 1750–1757.
+https://doi.org/10.4161/auto.26122.</p>
+<p>Mookerjee, Shona A., et al. “Quantifying Intracellular Rates of
+Glycolytic and Oxidative ATP Production and Consumption Using
+Extracellular Flux Measurements.” Journal of Biological Chemistry,
+vol. 292, no. 17, 2017, pp. 7189–7207.
+https://doi.org/10.1074/jbc.M116.774471.</p>
+<p>Narendra, Derek P., et al. “PINK1 Is Selectively Stabilized on
+Impaired Mitochondria to Activate Parkin.” PLoS Biology, vol. 8, no. 1,
+2010, article e1000298.
+https://doi.org/10.1371/journal.pbio.1000298.</p>
+<p>Nunnari, Jodi, and Anu Suomalainen. “Mitochondria: In Sickness and in
+Health.” Cell, vol. 148, no. 6, 2012, pp. 1145–1159.
+https://doi.org/10.1016/j.cell.2012.02.035.</p>
+<p>Perry, Seth W., et al. “Mitochondrial Membrane Potential Probes and
+the Proton Gradient: A Practical Usage Guide.” BioTechniques, vol. 50,
+no. 2, 2011, pp. 98–115. https://doi.org/10.2144/000113610.</p>
+<p>Pickles, Sarah, et al. “Mitophagy and Quality Control Mechanisms in
+Mitochondrial Maintenance.” Current Biology, vol. 28, no. 4, 2018,
+pp. R170–R185. https://doi.org/10.1016/j.cub.2018.01.004.</p>
+<p>Ryu, Keunwoo, et al. “Cellular ATP Demand Creates Metabolically
+Distinct Subpopulations of Mitochondria.” Nature, vol. 635, 2024,
+pp. 746–754. https://doi.org/10.1038/s41586-024-08146-w.</p>
+<p>Twig, Gilad, et al. “Fission and Selective Fusion Govern
+Mitochondrial Segregation and Elimination by Autophagy.” The EMBO
+Journal, vol. 27, no. 2, 2008, pp. 433–446.
+https://doi.org/10.1038/sj.emboj.7601963.</p>
+<p>Vincow, Evelyn S., et al. “The PINK1–Parkin Pathway Promotes Both
+Mitophagy and Selective Respiratory Chain Turnover in Vivo.” Proceedings
+of the National Academy of Sciences, vol. 110, no. 16, 2013,
+pp. 6400–6405. https://doi.org/10.1073/pnas.1221132110.</p>
+<p>Wu, Zhidan, et al. “Mechanisms Controlling Mitochondrial Biogenesis
+and Respiration through the Thermogenic Coactivator PGC-1.” Cell,
+vol. 98, no. 1, 1999, pp. 115–124.
+https://doi.org/10.1016/S0092-8674(00)80611-X.</p>
+<p>Yoo, I., et al. “Extracellular Flux Assay (Seahorse Assay): Diverse
+Applications in Metabolic Research across Biological Disciplines.”
+Molecules and Cells, vol. 47, no. 8, 2024, article 100095.
+https://doi.org/10.1016/j.molcel.2024.100095.</p>
+<p>Youle, Richard J., and Alexander M. van der Bliek. “Mitochondrial
+Fission, Fusion, and Stress.” Science, vol. 337, no. 6098, 2012,
+pp. 1062–1065. https://doi.org/10.1126/science.1219855.</p>
+<p>Zorova, Liudmila D., et al. “Mitochondrial Membrane Potential.”
+Analytical Biochemistry, vol. 552, 2018, pp. 50–59.
+https://doi.org/10.1016/j.ab.2017.07.009.</p>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=x=>Number.isFinite(x)?Number(x.toPrecision(7)).toLocaleString('en-US',{maximumFractionDigits:8}):'Unavailable';
+function section(id,title,description,fields,extra=''){ ($(id+'Mount') || $('sections')).insertAdjacentHTML('beforeend',`<section id="${id}"><h2>${title}</h2><p>${description}</p><div class="formula" id="${id}Formula"></div><div class="fields">${fields.map(([key,label,value,min,max])=>`<label for="${key}">${label}<input id="${key}" type="number" step="any" min="${min??0}" ${max===undefined?'':`max="${max}"`} value="${value??''}"></label>`).join('')}</div><div class="controls">${extra}</div><output id="${id}Out" aria-live="polite"></output><div class="chart" id="${id}Chart"></div></section>`); }
+section('potential','1. Membrane potential','Relative fluorescence = 100 × condition / reference. Use comparable background-corrected signals and acquisition conditions; this is not absolute membrane potential in mV.',[['tm','Condition fluorescence (arbitrary units)',70],['tr','Reference fluorescence (arbitrary units)',100]]);
+section('respiration','2. ATP-linked respiration','ATP-linked OCR = pre-oligomycin OCR − post-oligomycin OCR. This is oxygen consumption, not ATP production rate.',[['pre','Condition pre-oligomycin OCR (pmol O₂/min)',80],['post','Condition post-oligomycin OCR (pmol O₂/min)',30],['rpre','Reference pre-oligomycin OCR (pmol O₂/min)',100],['rpost','Reference post-oligomycin OCR (pmol O₂/min)',30]]);
+section('turnover','3. Translation cost','Translation subtotal = new molecules × residues × energy equivalents per residue. Default length 798 is canonical human PGC-1α; 4 is approximate. This is not total repair cost.',[['copies','New protein molecules',10000],['length','Residues per protein',798],['per','ATP-equivalents per residue',4],['refATP','Reference ATP-equivalent output in one hour, same biological basis (optional)',null]]);
+section('roi','4. Incremental repair benefit and ROI','E₀ = reference ATP output in one hour. Benefit = p × (after − before)/100 × max(0,H−d), expressed in E₀. Baseline output is assumed to continue during repair; include foregone output in cost if applicable.',[['before','ATP rate before (% reference)',71],['after','ATP rate after (% reference)',89],['H','Comparison horizon (hours)',1],['delay','Recovery delay (hours)',0],['prob','Success probability (%)',100,0,100],['cost','Total incremental repair cost (E₀)',0.1]],'<button id="exampleATP1">Example 1: 71 → 89%</button><button id="exampleATP2">Example 2: 62 → 77%</button><small>Horizon, delay, probability and cost are assumptions, not measured repair parameters.</small>');
+section('actions','5. Compare keep, repair and remove','Common-baseline extension of the manuscript equations. Enter all additional terms explicitly; blank means unknown. Zero means an explicit assumption of no cost or benefit.',[['maint','Keep: maintenance cost (E₀)',null],['risk','Keep: expected damage cost (E₀)',null],['rdiff','Repair: additional avoided damage / maintenance benefit vs keep (E₀; signed)',null,-1e100],['outdiff','Remove: output change vs keep, including replacement delay (E₀; signed)',null,-1e100],['recycle','Remove: recycling credit (E₀)',null],['avoid','Remove: avoided damage / maintenance cost vs keep (E₀)',null],['remove','Removal cost (E₀)',null],['replace','Replacement cost (E₀)',null]],'<button id="example">Load hypothetical complete example</button><button id="clear">Clear action assumptions</button><small>Risk and recycling must be valued in ATP-equivalents before addition. Avoid double counting costs.</small>');
+function val(id){const e=$(id);return e.value.trim()!==''&&e.validity.valid&&Number.isFinite(e.valueAsNumber)?e.valueAsNumber:NaN;}
+function show(id,s){const out=$(id+'Out');out.replaceChildren();for(const line of s.split('\n')){const div=document.createElement('div');div.className='metric';const i=line.indexOf(':');if(i>=0){const label=document.createElement('span'),v=document.createElement('strong');label.textContent=line.slice(0,i);v.textContent=line.slice(i+1).trim();div.append(label,v);}else{div.textContent=line;}out.append(div);} }
+function calc(){let t=val('tm'),r=val('tr');show('potential',r>0&&Number.isFinite(t)?`Relative fluorescence: ${fmt(100*t/r)}%`:'Enter valid fluorescence and a positive reference.');let a=val('pre')-val('post'),b=val('rpre')-val('rpost');show('respiration',a>=0&&b>0?`Condition ATP-linked OCR: ${fmt(a)} pmol O₂/min\nReference ATP-linked OCR: ${fmt(b)} pmol O₂/min\nRelative ATP-linked OCR: ${fmt(100*a/b)}%`:'Check OCR values: condition difference must be nonnegative and reference difference positive.');let n=val('copies'),l=val('length'),c=val('per'),e=val('refATP'),subtotal=n*l*c;show('turnover',Number.isInteger(n)&&Number.isInteger(l)&&l>0&&Number.isFinite(subtotal)?`Translation subtotal: ${fmt(subtotal)} ATP-equivalents\n${e>0?'Normalized subtotal: '+fmt(subtotal/e)+' E₀':'Normalized subtotal unavailable: enter reference hourly output.'}`:'Enter valid molecule count, positive integer length and energy cost.');let before=val('before'),after=val('after'),h=val('H'),d=val('delay'),p=val('prob')/100,k=val('cost'),gain=p*(after-before)/100*Math.max(0,h-d),net=gain-k;let valid=[before,after,h,d,p,k,gain,net].every(Number.isFinite)&&h>0;show('roi',valid?`Incremental benefit: ${fmt(gain)} E₀\nNet repair benefit: ${fmt(net)} E₀\nROI: ${k>0?fmt(100*net/k)+'%':'Undefined at zero cost'}\nBreak-even repair cost: ${gain>=0?fmt(gain)+' E₀':'No nonnegative break-even cost'}`:'Enter valid inputs and a positive horizon.');let m=val('maint'),risk=val('risk'),rd=val('rdiff'),od=val('outdiff'),rec=val('recycle'),av=val('avoid'),rem=val('remove'),rep=val('replace');let keep=before/100*h-m-risk,repair=keep+net+rd,remove=keep+od+rec+av-rem-rep;let values=[keep,repair,remove],names=['Keep','Repair','Remove'];if(!valid||!values.every(Number.isFinite)){show('actions','Complete action comparison unavailable. Enter all action assumptions and valid ROI inputs.');return;}let best=Math.max(...values),winners=names.filter((_,i)=>Math.abs(values[i]-best)<1e-9);show('actions',`Keep: ${fmt(keep)} E₀\nRepair: ${fmt(repair)} E₀\nRemove: ${fmt(remove)} E₀\nMaximum value: ${fmt(best)} E₀\nHighest scenario value: ${winners.join(' / ')}${winners.length>1?' (tie)':''}`);}
+function set(obj){for(const [k,v] of Object.entries(obj))$(k).value=v;calc();}
+$('exampleATP1').onclick=()=>set({before:71,after:89,H:1,delay:0,prob:100,cost:0.1});$('exampleATP2').onclick=()=>set({before:62,after:77,H:1,delay:0,prob:100,cost:0.1});$('example').onclick=()=>set({maint:.05,risk:.03,rdiff:0,outdiff:-.2,recycle:.04,avoid:.03,remove:.03,replace:.1});$('clear').onclick=()=>set(Object.fromEntries(['maint','risk','rdiff','outdiff','recycle','avoid','remove','replace'].map(k=>[k,''])));const formulas={potential:'F<sub>relative</sub> = 100 × F<sub>condition</sub> / F<sub>reference</sub>',respiration:'OCR<sub>ATP-linked</sub> = OCR<sub>before</sub> − OCR<sub>after</sub><br>Relative OCR = 100 × OCR<sub>condition</sub> / OCR<sub>reference</sub>',turnover:'C<sub>translation</sub> = N × L × e<br>C<sub>normalized</sub> = C<sub>translation</sub> / E₀',roi:'B<sub>incremental</sub> = p × (a<sub>after</sub> − a<sub>before</sub>) × max(0, H − d) × E₀ / 1 h<br>ΔV = B<sub>incremental</sub> − C<sub>repair</sub><br>ROI = 100 × ΔV / C<sub>repair</sub>',actions:'V<sub>keep</sub> = B<sub>function</sub> − C<sub>maintenance</sub> − C<sub>risk</sub><br>V<sub>repair</sub> = V<sub>keep</sub> + B<sub>incremental</sub> − C<sub>repair</sub> + ΔB<sub>other</sub><br>V<sub>remove</sub> = V<sub>keep</sub> + ΔB<sub>output</sub> + B<sub>recycling</sub> + B<sub>avoided</sub> − C<sub>removal</sub> − C<sub>replacement</sub><br>V<sub>optimal</sub> = max(V<sub>keep</sub>, V<sub>repair</sub>, V<sub>remove</sub>)'};
+for(const [id,f] of Object.entries(formulas))$(id+'Formula').innerHTML=f;
+for(const [id,max,step] of [['tm',200,1],['tr',200,1],['copies',100000,1000],['before',200,1],['after',200,1],['prob',100,1],['cost',1,.01],['H',24,.5],['delay',24,.5]]){const el=$(id),r=document.createElement('input');r.type='range';r.min=0;r.max=max;r.step=step;r.value=el.value;r.setAttribute('aria-label',el.parentElement.textContent+' slider');el.after(r);r.oninput=()=>{el.value=r.value};el.addEventListener('input',()=>r.value=el.value);r.dataset.target=id;}
+function bars(id,title,items,unit,note){const box=$(id+'Chart');if(!items.every(x=>Number.isFinite(x[1]))){box.innerHTML='<p class="note">Graph available after valid inputs are entered.</p>';return;}const lo=Math.min(0,...items.map(x=>x[1])),hi=Math.max(.000001,...items.map(x=>x[1])),span=hi-lo;box.innerHTML='<h3>'+title+'</h3>'+items.map(([name,v],i)=>`<div class="barrow"><span>${name}</span><div class="track"><div style="position:absolute;left:${-lo/span*100}%;height:100%;border-left:1px solid #8799a5"></div><div class="bar" style="left:${(Math.min(0,v)-lo)/span*100}%;width:${Math.abs(v)/span*100}%;background:${['#8199b3','#087f83','#c18b45'][i%3]}"></div></div><span>${fmt(v)} ${unit}</span></div>`).join('');}
+function graphs(){let t=val('tm'),r=val('tr');bars('potential','Relative fluorescence',[['Reference',100],['Condition',r>0?100*t/r:NaN]],'%','Relative fluorescence is not absolute membrane potential.');let a=val('pre')-val('post'),b=val('rpre')-val('rpost');bars('respiration','ATP-linked oxygen consumption',[['Reference',b>0?b:NaN],['Condition',a>=0?a:NaN]],'','Units: pmol O₂/min.');let n=val('copies'),l=val('length'),e=val('per');bars('turnover','Translation cost by molecule count',[['Selected count',n*l*e],['Half count',n*l*e/2],['Double count',n*l*e*2]],'','ATP-equivalents; illustrative count comparison, not total repair cost.');let before=val('before'),after=val('after'),h=val('H'),d=val('delay'),p=val('prob')/100,k=val('cost'),g=p*(after-before)/100*Math.max(0,h-d),net=g-k;let ok=[before,after,h,d,p,k,g].every(Number.isFinite)&&h>0;const box=$('roiChart');if(ok){let xmax=Math.max(.5,k*1.15,Math.max(0,g)*1.2),xmin=xmax/100;let pts=Array.from({length:101},(_,i)=>{let x=xmin+(xmax-xmin)*i/100;return [x,100*(g/x-1)]});let lo=Math.min(-100,...pts.map(x=>x[1])),hi=Math.max(100,...pts.map(x=>x[1]));let X=x=>65+560*x/xmax,Y=y=>20+200*(hi-y)/(hi-lo);box.innerHTML=`<h3>Effect of repair cost on ROI</h3><svg viewBox="0 0 650 270" role="img" aria-label="ROI versus repair cost"><line x1="65" y1="20" x2="65" y2="220" stroke="#8ba0ad"/><line x1="65" y1="220" x2="625" y2="220" stroke="#8ba0ad"/>${Array.from({length:5},(_,i)=>{let y=lo+(hi-lo)*i/4;return `<line x1="65" x2="625" y1="${Y(y)}" y2="${Y(y)}" stroke="#e1e8ec"/><text x="60" y="${Y(y)+4}" text-anchor="end" font-size="11">${fmt(y)}%</text><text x="${X(xmax*i/4)}" y="238" text-anchor="middle" font-size="11">${fmt(xmax*i/4)}</text>`}).join('')}<line x1="65" x2="625" y1="${Y(0)}" y2="${Y(0)}" stroke="#64748b" stroke-dasharray="5 4"/><polyline points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="none" stroke="#087f83" stroke-width="3"/>${k>=xmin?`<circle cx="${X(k)}" cy="${Y(100*net/k)}" r="5" fill="#087f83"/>`:''}<text x="345" y="260" text-anchor="middle" font-size="12">Repair cost (E₀)</text></svg>`;}else box.textContent='Enter valid ROI inputs to view graph.';let keep=before/100*h-val('maint')-val('risk'),repair=keep+net+val('rdiff'),remove=keep+val('outdiff')+val('recycle')+val('avoid')-val('remove')-val('replace');bars('actions','Expected net value by strategy',[['Maintain',ok?keep:NaN],['Repair',repair],['Remove',remove]],'E₀','All values are conditional on the same horizon and energy basis.');document.querySelectorAll('input[type=range]').forEach(r=>r.value=$(r.dataset.target).value);}
+const originalCalc=calc;calc=function(){originalCalc();graphs();};document.addEventListener('input',calc);calc();
+</script></html>
